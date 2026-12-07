@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090d18">
+  <meta name="description" content="ทดสอบความเร็วอินเทอร์เน็ต Download, Upload, Ping และ Jitter ฟรี">
+  <title>Internet Speed Test</title>
+  <link rel="preconnect" href="https://speed.cloudflare.com">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="./" aria-label="Internet Speed Test home">
+      <span class="brand-mark">S</span><span>INTERNET<span class="brand-muted"> SPEED TEST</span></span>
+    </a>
+    <div class="live-status"><span class="status-dot"></span> ONLINE TEST</div>
+  </header>
+
+  <main class="container">
+    <section class="intro">
+      <div class="eyebrow">NETWORK PERFORMANCE CHECK</div>
+      <h1>ทดสอบความเร็ว<br><span>อินเทอร์เน็ตของคุณ</span></h1>
+      <p>ตรวจสอบ Download, Upload, Ping และ Jitter ด้วยเซิร์ฟเวอร์ทดสอบภายนอก</p>
+    </section>
+
+    <section class="test-panel">
+      <div class="panel-top">
+        <div><span class="small-label">YOUR CONNECTION</span><div class="server-line"><span class="server-icon">◎</span><span id="serverName">Cloudflare Speed Test</span></div></div>
+        <div class="test-state" id="testState">พร้อมทดสอบ</div>
+      </div>
+
+      <div class="gauge-wrap">
+        <div class="gauge" id="gauge">
+          <div class="gauge-inner">
+            <div class="gauge-caption" id="gaugeCaption">READY</div>
+            <div class="gauge-value" id="gaugeValue">—</div>
+            <div class="gauge-unit" id="gaugeUnit">Mbps</div>
+          </div>
+        </div>
+        <div class="phase-label" id="phaseLabel">กดปุ่มเพื่อเริ่มทดสอบ</div>
+      </div>
+
+      <div class="metrics">
+        <div class="metric">
+          <div class="metric-heading"><span class="metric-icon ping">⌁</span> PING</div>
+          <div class="metric-value" id="pingValue">— <small>ms</small></div>
+        </div>
+        <div class="metric">
+          <div class="metric-heading"><span class="metric-icon jitter">↝</span> JITTER</div>
+          <div class="metric-value" id="jitterValue">— <small>ms</small></div>
+        </div>
+        <div class="metric">
+          <div class="metric-heading"><span class="metric-icon down">↓</span> DOWNLOAD</div>
+          <div class="metric-value" id="downloadValue">— <small>Mbps</small></div>
+        </div>
+        <div class="metric">
+          <div class="metric-heading"><span class="metric-icon up">↑</span> UPLOAD</div>
+          <div class="metric-value" id="uploadValue">— <small>Mbps</small></div>
+        </div>
+      </div>
+
+      <div class="progress-track"><div class="progress-bar" id="progressBar"></div></div>
+      <div class="actions">
+        <button class="start-button" id="startButton"><span>▶</span> เริ่มทดสอบ</button>
+        <button class="stop-button" id="stopButton" disabled>หยุด</button>
+      </div>
+      <p class="data-note">การทดสอบใช้ปริมาณอินเทอร์เน็ตจริง โดยค่าเริ่มต้นอาจใช้ข้อมูลประมาณ 15–30 MB ต่อรอบ</p>
+    </section>
+
+    <section class="details-grid">
+      <article class="info-card">
+        <div class="card-title">ข้อมูลเครือข่าย <span>NETWORK INFO</span></div>
+        <div class="info-row"><span>Public IPv4 / IPv6</span><strong id="ipValue">กำลังตรวจสอบ…</strong></div>
+        <div class="info-row"><span>ประเภทการเชื่อมต่อ</span><strong id="connectionType">ไม่สามารถระบุได้</strong></div>
+        <div class="info-row"><span>เบราว์เซอร์</span><strong id="browserValue">—</strong></div>
+      </article>
+      <article class="info-card">
+        <div class="card-title">ผลทดสอบล่าสุด <span>LAST RESULT</span></div>
+        <div id="lastResult" class="empty-result">ยังไม่มีผลการทดสอบ</div>
+        <button class="text-button" id="clearHistory">ล้างผลทดสอบในเครื่อง</button>
+      </article>
+    </section>
+
+    <footer>INTERNET SPEED TEST <span>•</span> Free static web app hosted on GitHub Pages</footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
